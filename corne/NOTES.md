@@ -118,7 +118,10 @@
 - **18:58:11: también falló con el USB en la derecha.** Mismo patrón en el log (`transaction error`, unos 8 ciclos de reconexión) y quedó trabada. Los LEDs seguían animándose: el chip estaba vivo y lo que se cayó fue el USB. Ya no es solo "la izquierda viene mal". Quedan dos hipótesis: ruido o corto de la izquierda a través del TRRS, o un problema de firmware (con el de fábrica también fallaba). Prueba pendiente: la derecha sola por USB, sin TRRS, durante unas horas.
 - **Firmware de fábrica restaurado en las dos mitades** (2026-11-20, `backup-*.uf2`, `picotool -v` OK) para entregar el teclado a garantía.
 - **Garantía en trámite** (2026-11-19).
-- **2026-11-28: devuelto como "cambiado", pero son las mismas dos mitades.** Los IDs de flash son idénticos a los anteriores, y el volcado completo de cada mitad coincide byte por byte con su `backup-*.uf2` (ni siquiera se reflasheó). Las PCB son las mismas; no se puede saber si cambiaron los cables. Antes de enviar el teclado: restaurar el firmware de fábrica en cada mitad con su `backup-*.uf2`.
+- **2026-11-28: devuelto como "cambiado", pero son las mismas dos mitades.** Los IDs de flash son idénticos a los anteriores, y el volcado completo de cada mitad coincide byte por byte con su `backup-*.uf2` (ni siquiera se reflasheó). Las PCB son las mismas; no se puede saber si cambiaron los cables.
+- La tienda dice que lo probó 2 días (incluidas pausas de 30 y 60 min) sin fallas; no dice en qué equipo.
+- **2026-11-28: falla con el firmware de fábrica** en la Mac (macOS 27.2.1, build 26B131), USB en la izquierda: 10:45, 10:47, 11:03 y 11:04 (quedó trabado hasta reconectarlo a las 11:09). Mismo patrón en el log.
+- Nueva hipótesis: interacción con macOS 27 (la tienda no lo reproduce). Prueba decisiva: usarlo un día en otra computadora (Windows/Linux, o una Mac con un macOS anterior). Antes de enviar el teclado: restaurar el firmware de fábrica en cada mitad con su `backup-*.uf2`.
 - Mitigación: USB en la **derecha**. Si la izquierda se cuelga como esclava, el heartbeat del v2 la reinicia sola y la derecha sigue funcionando.
 
 ## Mejoras posibles
