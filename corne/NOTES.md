@@ -124,6 +124,7 @@
 - 2026-11-29: prueba en Linux (MacBook Pro 2011), unos 50 min, sin caídas. Después de reiniciar el equipo quedó sin luces y hubo que reconectarlo. Es muy poco tiempo para concluir.
 - 2026-11-30, Mac, firmware de fábrica, USB en la izquierda: caídas a las 09:32:07 y 10:22:04, que se recuperaron solas en ~1–2 s (el usuario no las notó). Frecuencia en la Mac: una caída cada ~50–90 min. Pero después, de 10:22 a 18:11 (~7 h 50 min), no hubo ninguna caída. Desconectado a las ~18:12 para limpiarlo (no es una falla). Reconectado a las 18:19.
 - 2026-11-30, **al despertar la Mac** (firmware de fábrica): la Mac durmió de 20:11 a 20:21:57. En cuanto despertó, el teclado se cayó (20:21:58) y volvió, se cayó otra vez (20:22:14) y macOS se rindió a las 20:22:22: `AppleUSBHostPort::disconnect: persistent enumeration failures` (deshabilitó el puerto). Las dos mitades quedaron muertas hasta reconectarlo a las 22:30. Con el v2 se habían superado 4 ciclos de dormir y despertar el 2026-11-18.
+- 2026-11-30, 23:05:02 y 23:05:32: dos caídas más con la Mac despierta (sin reposo desde las 22:30). Las dos se recuperaron solas en ~1 s.
 - Nueva hipótesis: interacción con macOS 27 (la tienda no lo reproduce). Prueba decisiva: usarlo un día en otra computadora (Windows/Linux, o una Mac con un macOS anterior). Antes de enviar el teclado: restaurar el firmware de fábrica en cada mitad con su `backup-*.uf2`.
 - Mitigación: USB en la **derecha**. Si la izquierda se cuelga como esclava, el heartbeat del v2 la reinicia sola y la derecha sigue funcionando.
 
